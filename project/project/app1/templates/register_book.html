@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Register a New Book</h2>
+<style>
+    body {
+        background-image: url("{% static 'image/s9.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+
+    .overlay {
+        background-color: rgba(0, 0, 0, 0.6); /* dark overlay */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .delete-form-wrapper {
+        background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent */
+        border-radius: 15px;
+        max-width: 700px;
+        margin: 100px auto;
+        padding: 40px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+        color: #fd3097; /* Pink text */
+    }
+
+    h2 {
+        text-align: center;
+        color: #fd3097; /* Pink heading */
+        margin-bottom: 30px;
+    }
+
+    label, .form-label {
+        color: #fd3097; /* Pink labels */
+    }
+
+    .text-danger {
+        color: #ff3366; /* Slightly red-pink for errors */
+    }
+
+    .btn-primary {
+        background-color: #fd3097;
+        border-color: #fd3097;
+    }
+
+    .btn-primary:hover {
+        background-color: #e12b83;
+        border-color: #e12b83;
+    }
+</style>
+
+<div class="delete-form-wrapper">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Book Title Field -->
+        <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">Book Title</label>
+            <input type="text" name="title" class="form-control" value="{{ form.title.value }}">
+            {% if form.title.errors %}
+                <div class="text-danger">
+                    {% for error in form.title.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Author Field -->
+        <div class="mb-3">
+            <label for="{{ form.author.id_for_label }}" class="form-label">Author</label>
+            <input type="text" name="author" class="form-control" value="{{ form.author.value }}">
+            {% if form.author.errors %}
+                <div class="text-danger">
+                    {% for error in form.author.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Category Field -->
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">Select Category</option>
+                {% for category in categories %}
+                    <option value="{{ category.name }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Description Field -->
+        <div class="mb-3">
+            <label for="{{ form.description.id_for_label }}" class="form-label">Description</label>
+            <textarea name="description" class="form-control">{{ form.description.value }}</textarea>
+            {% if form.description.errors %}
+                <div class="text-danger">
+                    {% for error in form.description.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Price Field -->
+        <div class="mb-3">
+            <label for="{{ form.price.id_for_label }}" class="form-label">Price</label>
+            <input type="number" name="price" step="0.01" class="form-control" value="{{ form.price.value }}">
+            {% if form.price.errors %}
+                <div class="text-danger">
+                    {% for error in form.price.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Cover Image Field -->
+        <div class="mb-3">
+            <label for="{{ form.cover_image.id_for_label }}" class="form-label">Cover Image</label>
+            <input type="file" name="cover_image" class="form-control">
+            {% if form.cover_image.errors %}
+                <div class="text-danger">
+                    {% for error in form.cover_image.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- E-Book File Field -->
+        <div class="mb-3">
+            <label for="{{ form.ebook_file.id_for_label }}" class="form-label">E-Book File</label>
+            <input type="file" name="ebook_file" class="form-control">
+            {% if form.ebook_file.errors %}
+                <div class="text-danger">
+                    {% for error in form.ebook_file.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Rating Field -->
+        <div class="mb-3">
+            <label for="{{ form.rating.id_for_label }}" class="form-label">Rating</label>
+            <input type="number" name="rating" step="0.1" max="5" class="form-control" value="{{ form.rating.value }}">
+            {% if form.rating.errors %}
+                <div class="text-danger">
+                    {% for error in form.rating.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Year Field -->
+        <div class="mb-3">
+            <label for="year" class="form-label">Publication Year</label>
+            <input type="number" name="year" class="form-control" min="1000" max="{{ current_year }}" value="{{ form.year.value }}">
+            {% if form.year.errors %}
+                <div class="text-danger">
+                    {% for error in form.year.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Book</button>
+    </form>
+</div>
+{% endblock %}

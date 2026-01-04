@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% load static %}  <!-- Load static files here -->
+
+{% block content %}
+<h2 class="text-center my-4" style="color: rgb(148, 208, 243);" >Welcome to the E-Book Store</h2>
+
+<!-- Display alert messages -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<!-- Slideshow Background Wrapper -->
+<div class="position-fixed top-0 start-0 w-100 h-100 z-n1" style="overflow: hidden;">
+    <div id="backgroundCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel">
+        <div class="carousel-inner h-100">
+            <div class="carousel-item active h-100">
+                <img src="{% static 'image/s9.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="Slide 1">
+            </div>
+            <div class="carousel-item h-100">
+                <img src="{% static 'image/s2.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="Slide 2">
+            </div>
+            <div class="carousel-item h-100">
+                <img src="{% static 'image/ss4.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="Slide 3">
+            </div>
+            <div class="carousel-item h-100">
+                <img src="{% static 'image/ss3.jpg' %}" class="d-block w-100 h-100 object-fit-cover" alt="Slide 3">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

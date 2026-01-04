@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url("{% static 'image/s9.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    .search-form-wrapper {
+        background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent */
+
+        border-radius: 15px;
+        max-width: 600px;
+        margin: auto;
+        padding: 30px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        margin-top: 80px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #fd3097; /* Pink heading */
+        margin-bottom: 30px;
+    }
+
+    label, .form-label {
+        color: #fd3097; /* Pink labels */
+    }
+
+    .text-danger {
+        color: #ff3366; /* Slightly red-pink for errors */
+    }
+
+    .btn-primary {
+        background-color: #fd3097;
+        border-color: #fd3097;
+    }
+
+    .btn-primary:hover {
+        background-color: #e12b83;
+        border-color: #e12b83;
+    }
+
+    .card {
+        margin-bottom: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .card-img-top {
+        height: 250px;
+        object-fit: cover;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 8px;
+    }
+
+    .btn-primary {
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container">
+    <div class="search-form-wrapper">
+        <h2>Search for Books</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter book title" value="{{ request.POST.title }}">
+            </div>
+            <div class="mb-3">
+                <label for="author" class="form-label">Author</label>
+                <input type="text" class="form-control" id="author" name="author" placeholder="Enter author name" value="{{ request.POST.author }}">
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-select" id="category" name="category">
+                    <option value="">Select Category</option>
+                    {% for category in categories %}
+                        <option value="{{ category.name }}" {% if request.POST.category == category.name %} selected {% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </form>
+    </div>
+
+    {% if books %}
+        <h3>Search Results</h3>
+        <div class="row">
+            {% for book in books %}
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+                        <p class="card-text">{{ book.author }}</p>
+                        <a href="{% url 'update_book' book.id %}" class="btn btn-warning btn-sm">Update</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">No books found matching your search criteria.</p>
+    {% endif %}
+</div>
+{% endblock %}

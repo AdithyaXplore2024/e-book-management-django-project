@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url("{% static 'image/s9.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+    }
+
+    .delete-form-wrapper {
+        background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent */
+        border-radius: 15px;
+        max-width: 600px;
+        margin: auto;
+        padding: 30px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        margin-top: 80px;
+    }
+
+    h2 {
+        color: #fd3097;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #fd3097; /* Pink heading */
+        margin-bottom: 30px;
+    }
+
+    label, .form-label {
+        color: #fd3097; /* Pink labels */
+    }
+
+    .text-danger {
+        color: #ff3366; /* Slightly red-pink for errors */
+    }
+
+    .btn-primary {
+        background-color: #fd3097;
+        border-color: #fd3097;
+    }
+
+ 
+   
+</style>
+
+<div class="container">
+    <div class="delete-form-wrapper">
+        <h2 class="mb-4 text-center">Delete Book</h2>
+
+        <form method="POST" id="deleteForm">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" id="title" name="title" value="{{ request.POST.title|default:'' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="author" class="form-label">Author</label>
+                <input type="text" class="form-control" id="author" name="author" value="{{ request.POST.author|default:'' }}" required>
+            </div>
+
+            <!-- Category Field -->
+            <div class="mb-3">
+                <label for="category" class="form-label">Category:</label>
+                <select name="category" class="form-select" required>
+                    <option value="">Select Category</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}"
+                            {% if request.POST.category == category %}selected{% endif %}>
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-danger" onclick="confirmDeletion()">Delete</button>
+                <a href="{% url 'all_books' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function confirmDeletion() {
+        const confirmed = confirm("Are you sure you want to delete this book?");
+        if (confirmed) {
+            document.getElementById("deleteForm").submit();
+        }
+    }
+</script>
+
+{% endblock %}
